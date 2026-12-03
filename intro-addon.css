@@ -1,0 +1,64 @@
+/* Habitat 2030 Intro: ans Ende von css/app.css */
+
+/* Randlinien skalieren über --edge (0 bis 1), Intro animiert die Variable */
+.intro .line-container:before,
+.intro .line-container:after {
+  transform: scaleY(var(--edge, 1));
+  transform-origin: 50% 50%;
+}
+
+/* Flash vermeiden: Intro-Elemente unsichtbar bis JS die Startposition gesetzt hat.
+   Klasse js-intro setzt das Inline-Script im <head> (siehe README) */
+.js-intro .intro h1,
+.js-intro .intro .claim { visibility: hidden; }
+.js-intro.intro-ready .intro h1,
+.js-intro.intro-ready .intro .claim { visibility: visible; }
+
+/* Mobil-Layout nach Vorlage: Intro füllt den Viewport, Habitat oben, Claim + Button unten links, 2030 unten rechts */
+@media only screen and (max-width: 767.98px) {
+  .intro {
+    min-height: 100svh;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas: "title title" "line line" "claim year";
+    align-items: end;
+  }
+  .intro h1:not(.right) { grid-area: title; align-self: start; }
+  .intro .line-container { grid-area: line; align-self: stretch; min-height: 0; margin-top: 2rem; }
+  .intro h1.right { grid-area: year; padding-right: 0 !important; } /* Theme setzt mobil 3 gap Innenabstand auf alle h1 (!important), 2030 stand zu weit links */
+  .intro .claim { grid-area: claim; }
+  .intro .claim .button { margin-top: 1.5rem; } /* Abstand Claim zu Button */
+  .intro .line-container:before,
+  .intro .line-container:after { top: 44%; bottom: 44%; } /* Seitenlinien, von Mark abgenommen 2026-11-30 */
+  .intro { --line-stroke-width: 1.28vw; } /* Strich 0,08 × Schrift (16vw), Verhältnis von Mark abgenommen 2026-11-30 (4 px bei 50 px Schrift) */
+  .intro h1 { font-size: 16vw !important; } /* Logo größer als vorher (50 px bei 375), Wunsch Mark 2026-11-30 (Theme: !important) */
+}
+
+/* Desktop: Logo-Verhältnis nach Zielbild 2026-11-30 (Fenster 1920×972: Schrift 140 px, Strich 11 px).
+   Schrift und Strich skalieren mit der Fensterbreite, Seitenlinien halb so lang wie vorher (35 % statt 20 % oben/unten). */
+@media only screen and (min-width: 768px) {
+  .intro { --line-stroke-width: 0.573vw; }
+  .intro h1 { font-size: 7.3vw !important; } /* Theme setzt .text-xx-large mit !important */
+  .intro .line-container:before,
+  .intro .line-container:after { top: 35%; bottom: 35%; }
+  /* v3 (2026-12-03): Intro füllt genau die Bildschirmhöhe, nächster Block (Foto) beginnt erst unter der Kante.
+     Linienfeld nimmt den Rest der Höhe, statt fix 69dvh (Theme). Mindesthöhe für sehr flache Fenster. */
+  .intro { min-height: 100svh; }
+  .intro .line-container { flex: 1 1 0; min-height: 20svh; }
+  /* Claim belegt keinen Platz unter 2030 (Theme schiebt ihn per translateY(-100%) neben 2030, sein Platz blieb leer).
+     Gleiche Lage wie vorher, Verschiebung jetzt am p. Intro animiert nur die Opacity des .claim. */
+  .intro .claim { height: 0; transform: none; }
+  .intro .claim > p { transform: translateY(-100%); }
+  /* 2030 mit gleichem Abstand zum unteren Fensterrand wie Habitat zum oberen (Buchstabenkante, Wunsch Mark 2026-12-03).
+     Oben: Innenabstand + Raum über den Versalien (ca. 0,055 × Schrift). Unten: Raum unter der Grundlinie ca. 0,066 × Schrift,
+     daher Innenabstand unten = gap minus Differenz. Gemessen per Pixel im Screenshot. */
+  .intro { padding-bottom: calc(var(--gap) - 0.011 * 7.3vw); }
+}
+
+/* v3 (2026-12-03): Menü-Icon mit Strichstärke der Intro-Linien. Theme baut das Icon in em (Breite 4em, Höhe 2.5em, Strich 0.5em),
+   Schriftgröße = 2 × Strich hält dieses Verhältnis (8 : 5 : 1), Hover und Offen-Zustand bleiben unverändert. */
+.menu-button { font-size: 2.56vw; }                 /* mobil: Strich 1.28vw */
+@media only screen and (min-width: 768px) {
+  .menu-button { font-size: 1.146vw; }              /* Desktop: Strich 0.573vw */
+}

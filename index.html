@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="de" class="js-intro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<title>Habitat 2030 Intro Preview</title>
+<link rel="stylesheet" href="https://use.typekit.net/nbw4wjw.css">
+<link rel="stylesheet" href="https://www.habitat2030.at/wp-content/themes/habitat2030/css/app.css?v=1.4">
+<link rel="stylesheet" href="intro-addon.css">
+</head>
+<body>
+<!-- Header und Menü 1:1 von www.habitat2030.at (2026-12-03) -->
+<header class="page-header">
+		<button class="menu-button" aria-label="Menü ein-/ausklappen">
+			<div class="lines">
+				<span class="line line1"></span>
+				<span class="line line2"></span>
+				<span class="line line3"></span>
+			</div>
+		</button>
+		<nav class="navigation">
+				<div class="sidebar text-x-large">
+						<a href="https://www.habitat2030.at" alt="zur Startseite" class="home-link">
+							<img src="https://www.habitat2030.at/wp-content/themes/habitat2030/img/habitat-h.svg" class="home-link-h" alt="Habitat" />
+							<span class="home-link-2030">2030</span>
+						</a>
+						<div class="menu-main-navigation-container"><ul id="menu-main-navigation" class="menu"><li id="menu-item-235" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-235"><a href="https://www.habitat2030.at/vision-und-mission/" itemprop="url">Vision und Mission</a></li>
+<li id="menu-item-232" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-232"><a href="https://www.habitat2030.at/habitat-methode/" itemprop="url">Habitat-Methode</a>
+<ul class="sub-menu">
+	<li id="menu-item-239" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-239"><a href="https://www.habitat2030.at/zielpfad-und-projekte/" itemprop="url">Zielpfad und Projekte</a></li>
+	<li id="menu-item-230" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-230"><a href="https://www.habitat2030.at/die-groessten-hebel/" itemprop="url">Die größten Hebel</a></li>
+	<li id="menu-item-277" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-277"><a href="https://www.habitat2030.at/glossar/" itemprop="url">Glossar</a></li>
+</ul>
+</li>
+<li id="menu-item-234" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-234"><a href="https://www.habitat2030.at/unser-netzwerk/" itemprop="url">Unser Netzwerk</a></li>
+<li id="menu-item-231" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-231"><a href="https://www.habitat2030.at/habitat-im-dialog/" itemprop="url">Habitat im Dialog</a></li>
+<li id="menu-item-378" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-378"><a href="https://www.habitat2030.at/kalender/" itemprop="url">Kalender</a></li>
+</ul></div> 
+						<div class="sidebar-bottom">
+							<p>	
+								<a href="https://www.habitat2030.at/mitmachen" class="button cta pink">Jetzt 	mitmachen</a>
+								</p>
+							<p>
+								<span class="text-medium">Schreib uns an:</span>
+								<span class="text-large"><a href="mailto:info@habitat2030.at">info@habitat2030.at</a></span>
+							</p>
+				</div>
+		</nav>
+	</header>
+<main id="content" role="main">
+<section class="intro">
+<h1 class="text-xx-large">Habitat</h1>
+<span class="line-container"><span class="line"></span></span>
+<h1 class="text-xx-large right">2030</h1>
+<div class="claim">
+<p class="text-large">Bauen gegen die Klimakrise!<br><a href="#" class="button pink cta">Mach mit</a></p>
+</div>
+</section>
+<!-- Nächster Block wie Live (section.content). Foto nur für die Vorschau, live kommt es aus dem WordPress-Inhalt. -->
+<section class="content">
+<figure class="wp-block-image size-full"><img src="foto-home.jpg" width="1907" height="803" alt="" style="width:100%;height:auto;display:block"></figure>
+<p class="has-large-font-size wp-block-paragraph">Habitat 2030 bringt vielfältige Perspektiven und Kompetenzen rund ums Planen und Bauen zusammen. Durch die Verständigung über Disziplinen hinweg entstehen gemeinsame Lösungen für die klimaneutrale Transformation.</p>
+<p class="wp-block-paragraph"><a href="#" class="button cta blue">Unsere Vision</a></p>
+<div style="height:100vh"></div>
+</section>
+</main>
+<script src="https://www.habitat2030.at/wp-content/themes/habitat2030/js/gsap/gsap.min.js"></script>
+<script src="https://www.habitat2030.at/wp-content/themes/habitat2030/js/gsap/ScrollTrigger.min.js"></script>
+<script>gsap.registerPlugin(ScrollTrigger);</script>
+<script>/* Menü auf/zu wie initMenu() in app.js (live) */
+document.querySelector(".menu-button").addEventListener("click", () => {
+document.querySelector(".menu-button").classList.toggle("open");
+document.querySelector(".navigation").classList.toggle("open");
+});</script>
+<script src="intro.js"></script>
+</body>
+</html>
