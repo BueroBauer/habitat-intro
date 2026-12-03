@@ -4,6 +4,7 @@
 - Menü-Icon: Strichstärke gleich wie die Intro-Linien (Desktop 0.573vw, mobil 1.28vw). Proportion des Theme-Icons bleibt (Breite 8, Höhe 5, Strich 1), umgesetzt über `font-size` am `.menu-button` (2 × Strich). Gilt seitenweit.
 - `preview.html`: Vorlage jetzt www.habitat2030.at (app.css v1.4, Typekit nbw4wjw), nächster Block mit Foto, Text und Button "Unsere Vision" wie live. `foto-home.jpg` nur für die Vorschau.
 - Desktop: 2030 hat jetzt denselben Abstand zum unteren Fensterrand wie Habitat zum oberen (Buchstabenkante per Pixel im Screenshot: 1920: 38/36 px, 1728: 36/36, 1512: 34/34, 1280: 33/33, 1024: 32/31). Claim belegt keinen Platz mehr unter 2030 (`.claim` Höhe 0, translateY am `p`, gleiche Lage), `padding-bottom: calc(var(--gap) - 0.011 * 7.3vw)`. Mobil unverändert, dort schon gleich (375: 23/23, 390: 23/24).
+- Foto darunter doppelt so weit vom Logo wie der Fensterrand: `.intro + .content` Außenabstand oben (Desktop `calc(var(--gap) + 0.086 * 7.3vw)`, mobil `calc(var(--gap) + 0.09 * 16vw)`). Gemessen 2030 bis Rand / bis Foto: 1920: 36/73, 1512: 34/68, 1280: 33/66, 1024: 31/62, 375: 23/46, 390: 24/47 px. Live braucht `section.content` direkt nach `section.intro` (so im Theme).
 - `preview.html`: Header und Menü 1:1 von www.habitat2030.at, Auf- und Zuklappen wie `initMenu()` in app.js. Nur Vorschau, live ist das Menü schon da.
 - Gemessen (Playwright): Intro-Unterkante = Fensterhöhe bei 1920×972, 1512×956, 1280×720, 1024×1366, 375×812, 390×664. Menü-Strich = Intro-Strich (1920: 11 px, 1512: 8,7 px, 375: 4,8 px). Kein seitliches Scrollen.
 

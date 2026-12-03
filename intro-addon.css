@@ -62,3 +62,11 @@
 @media only screen and (min-width: 768px) {
   .menu-button { font-size: 1.146vw; }              /* Desktop: Strich 0.573vw */
 }
+
+/* v3 (2026-12-03): Foto darunter doppelt so weit vom Logo wie der Rand (Wunsch Mark).
+   Abstand 2030 bis Foto = 2 × Abstand 2030 bis Fensterrand, also zusätzlich einmal dieser Abstand als Außenabstand.
+   Wert = Innenabstand + Raum unter der Grundlinie (gemessen: mobil 0,09 × Schrift, Desktop 0,086 × Schrift). */
+.intro + .content { margin-top: calc(var(--gap) + 0.09 * 16vw); }
+@media only screen and (min-width: 768px) {
+  .intro + .content { margin-top: calc(var(--gap) + 0.086 * 7.3vw); }
+}
